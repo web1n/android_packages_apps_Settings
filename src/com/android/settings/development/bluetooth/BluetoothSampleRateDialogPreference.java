@@ -17,10 +17,14 @@
 package com.android.settings.development.bluetooth;
 
 import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.Configuration;
 import android.util.AttributeSet;
 import android.widget.RadioGroup;
 
 import com.android.settings.R;
+
+import java.util.Locale;
 
 /**
  * Dialog preference to set the Bluetooth A2DP config of sample rate
@@ -63,12 +67,16 @@ public class BluetoothSampleRateDialogPreference extends BaseBluetoothDialogPref
         mRadioButtonIds.add(R.id.bluetooth_audio_sample_rate_960);
         mRadioButtonIds.add(R.id.bluetooth_audio_sample_rate_1764);
         mRadioButtonIds.add(R.id.bluetooth_audio_sample_rate_1920);
-        String[] stringArray = context.getResources().getStringArray(
+
+        Configuration baseConfiguration = new Configuration();
+        baseConfiguration.setLocale(Locale.ROOT);
+        Resources resources = context.createConfigurationContext(baseConfiguration).getResources();
+        String[] stringArray = resources.getStringArray(
                 com.android.settingslib.R.array.bluetooth_a2dp_codec_sample_rate_titles);
         for (int i = 0; i < stringArray.length; i++) {
             mRadioButtonStrings.add(stringArray[i]);
         }
-        stringArray = context.getResources().getStringArray(
+        stringArray = resources.getStringArray(
                 com.android.settingslib.R.array.bluetooth_a2dp_codec_sample_rate_summaries);
         for (int i = 0; i < stringArray.length; i++) {
             mSummaryStrings.add(stringArray[i]);
